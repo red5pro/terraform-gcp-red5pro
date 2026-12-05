@@ -1,0 +1,11 @@
+# Accepted HIGH/CRITICAL trivy findings. New findings fail the SAST job.
+# Remove an entry once it is fixed.
+misconfigurations:
+  # Stream Manager, standalone and node instances serve clients directly.
+  - id: GCP-0031
+    paths:
+      - "main.tf"
+  # Instances use the project's default compute service account.
+  - id: GCP-0044
+    paths:
+      - "main.tf"

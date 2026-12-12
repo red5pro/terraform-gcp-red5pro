@@ -523,7 +523,7 @@ module "red5pro" {
 ## Instance metadata protection
 
 - The Stream Manager installs `red5-block-imds.service`. It adds a `DOCKER-USER` iptables rule that drops container traffic to the metadata server (`169.254.169.254:80`), so the Stream Manager containers cannot read the instance metadata. DNS on the same address (port 53) and metadata access from the host itself keep working. `sm.service` does not start without this rule.
-- `as-terraform` is the only container that keeps metadata access: it creates and deletes nodes with the instance service account. It runs on its own Docker network (bridge `r5-terraform`), which the rule exempts, and reaches Kafka through the host IP like before.
+- `as-terraform` is the only container that keeps metadata access: it creates and deletes nodes with the instance service account. It runs with host networking, as on AWS, so the rule does not apply to it.
 - Google Cloud has no metadata setting comparable to IMDSv2, so the container rule is the protection here.
 - Existing deployments: the rule applies only to Stream Managers created by a new deployment (for `autoscale`, a new Stream Manager image).
 

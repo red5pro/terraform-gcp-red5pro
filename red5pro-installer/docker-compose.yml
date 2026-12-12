@@ -8,6 +8,12 @@ x-logging-config: &logging-config
     max-size: "10m"
     max-file: "3"
 
+networks:
+  terraform:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.name: r5-terraform
+
 services:
   as-kafka-init:
     deploy:
@@ -148,6 +154,8 @@ services:
       TF_VAR_gcp_project_id: ${TF_VAR_gcp_project_id:?Ensure TF_VAR_gcp_project_id is set}
       TF_VAR_r5p_license_key: ${TF_VAR_r5p_license_key:?Ensure TF_VAR_r5p_license_key is set to the Red5 Pro license key}
       TF_VAR_gcp_node_network_tag: ${TF_VAR_gcp_node_network_tag:?Ensure TF_VAR_gcp_node_network_tag is set}
+    networks:
+      - terraform
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - ./keys/r5as-secrets.key:/run/secrets/r5as-secrets.key:ro

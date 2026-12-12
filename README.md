@@ -520,6 +520,15 @@ module "red5pro" {
 
 ---
 
+## Instance metadata protection
+
+- The Stream Manager installs `red5-block-imds.service`. It adds a `DOCKER-USER` iptables rule that drops container traffic to the metadata server (`169.254.169.254:80`), so the Stream Manager containers cannot read the instance metadata. DNS on the same address (port 53) and metadata access from the host itself keep working. `sm.service` does not start without this rule.
+- `as-terraform` is the only container that keeps metadata access: it creates and deletes nodes with the instance service account. It runs with host networking, as on AWS, so the rule does not apply to it.
+- Google Cloud has no metadata setting comparable to IMDSv2, so the container rule is the protection here.
+- Existing deployments: the rule applies only to Stream Managers created by a new deployment (for `autoscale`, a new Stream Manager image).
+
+---
+
 ## Red5 AI Skills
 
 Use the **Red5 AI skills** to help your AI coding assistant build real-time video applications with Red5 Pro and Red5 Cloud, with guidance grounded in Red5 documentation. [Download the skill from GitHub](https://github.com/red5pro/red5pro-skills) or install it by running `npx red5pro-skills` in your terminal.

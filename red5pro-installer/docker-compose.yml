@@ -118,6 +118,7 @@ services:
     deploy:
       replicas: 1
     image: ${CONTAINER_REGISTRY:-docker.io/red5pro}/as-terraform:${AS_VERSION:-latest}
+    network_mode: host
     depends_on:
       as-kafka-init:
         condition: service_healthy
